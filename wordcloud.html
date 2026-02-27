@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025年热词词云图</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        #wordcloud {
+            width: 100%;
+            height: 600px;
+            border-radius: 10px;
+        }
+        .description {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.8;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>2025年热词词云图</h1>
+        <div class="subtitle">中文年度十大流行语（《咬文嚼字》榜单）</div>
+        <div id="wordcloud"></div>
+        <div class="description">
+            <strong>说明：</strong>这些热词反映了2025年科技发展、社会文化和普通人生活态度的多重趋势，包括"韧性""具身智能""苏超""赛博对账""数字游民"等最具代表性的词汇。词云大小反映了词汇的热度和影响力。
+        </div>
+    </div>
+
+    <script>
+        const chart = echarts.init(document.getElementById('wordcloud'));
+        
+        const data = [
+            { name: '韧性', value: 100 },
+            { name: '具身智能', value: 95 },
+            { name: '苏超', value: 90 },
+            { name: '赛博对账', value: 88 },
+            { name: '数字游民', value: 85 },
+            { name: '谷子', value: 82 },
+            { name: '预制', value: 78 },
+            { name: '活人感', value: 75 },
+            { name: '基础', value: 72 },
+            { name: '从从容容', value: 70 },
+            { name: '游刃有余', value: 68 },
+            { name: '匆匆忙忙', value: 65 },
+            { name: '连滚带爬', value: 63 },
+            { name: '人工智能', value: 60 },
+            { name: '机器人', value: 58 },
+            { name: '远程办公', value: 55 },
+            { name: '二次元', value: 52 },
+            { name: '标准化', value: 50 },
+            { name: '真实', value: 48 },
+            { name: '社交媒体', value: 45 }
+        ];
+
+        const option = {
+            tooltip: {
+                show: true,
+                formatter: function(params) {
+                    return params.name + ': ' + params.value;
+                }
+            },
+            series: [{
+                type: 'wordCloud',
+                shape: 'circle',
+                left: 'center',
+                top: 'center',
+                width: '90%',
+                height: '90%',
+                right: null,
+                bottom: null,
+                sizeRange: [20, 80],
+                rotationRange: [-45, 45],
+                rotationStep: 15,
+                gridSize: 8,
+                drawOutOfBound: false,
+                textStyle: {
+                    fontFamily: 'Microsoft YaHei, Arial, sans-serif',
+                    fontWeight: 'bold',
+                    color: function() {
+                        const colors = [
+                            '#FF6B6B',
+                            '#4ECDC4',
+                            '#45B7D1',
+                            '#96CEB4',
+                            '#FFEAA7',
+                            '#DDA0DD',
+                            '#98D8C8',
+                            '#F7DC6F',
+                            '#BB8FCE',
+                            '#85C1E9',
+                            '#F8B500',
+                            '#FF69B4',
+                            '#00CED1',
+                            '#FF7F50',
+                            '#9370DB',
+                            '#20B2AA',
+                            '#FFD700',
+                            '#FF6347',
+                            '#40E0D0',
+                            '#DA70D6'
+                        ];
+                        return colors[Math.floor(Math.random() * colors.length)];
+                    }
+                },
+                emphasis: {
+                    focus: 'self',
+                    textStyle: {
+                        shadowBlur: 10,
+                        shadowColor: '#333'
+                    }
+                },
+                data: data
+            }]
+        };
+
+        chart.setOption(option);
+
+        window.addEventListener('resize', function() {
+            chart.resize();
+        });
+    </script>
+</body>
+</html>
